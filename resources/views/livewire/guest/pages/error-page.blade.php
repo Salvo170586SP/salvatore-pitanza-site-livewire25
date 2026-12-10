@@ -1,18 +1,18 @@
 <div>
-    <section id="jumbotron-skills" class="relative w-full h-[700px] border-b py-80">
-        <div class="px-10 md:px-32 text-center">
-            <div class="flex flex-col justify-center items-center">
-                <p class="text-4xl font-bold mt-5 uppercase">
-                    404 Page Not Found
+    <section id="error-page" class="py-80">
+        <div class="flex flex-col justify-center items-center">
+            <div class="mb-5 text-center">
+                <p class="text-6xl font-bold">
+                    404
                 </p>
-                <p class="text-2xl font-bold mt-5">
-                    La Pagina Non Esisite
+                <p class="text-xl font-bold">
+                    La pagina non esisite
                 </p>
-                <button wire:navigate href="/"
-                    class="flex min-w-[184px] max-w-[480px] mt-5 cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-white border border-border-light dark:border-border-dark text-text-light dark:text-text-dark text-base font-bold leading-normal  hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
-                    <span class="truncate">Torna Alla Home</span>
-                </button>
             </div>
+            <button wire:navigate href="/"
+                class="flex mt-5 cursor-pointer items-center justify-center rounded-xl px-5 py-2 bg-black text-white dark:text-black dark:bg-yellow-300 font-bold leading-normal hover:bg-zinc-800 dark:hover:bg-yellow-400 transition-colors">
+                <span class="truncate">Torna alla home</span>
+            </button>
         </div>
     </section>
 </div>

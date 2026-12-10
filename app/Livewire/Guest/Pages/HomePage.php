@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Guest\Pages;
 
+use App\Models\Document;
 use Livewire\Component;
 
 class HomePage extends Component

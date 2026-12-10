@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" x-data>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth scheme-light dark:scheme-dark" x-data>
 
 <head>
   <meta charset="utf-8">
@@ -8,24 +8,16 @@
 
   <link rel="icon" type="image/png" href="{{ asset('assets/icon/code.png') }}">
 
-  <style>
-    html.dark {
-      color-scheme: dark;
-    }
-  </style>
   @vite(['resources/css/app.css', 'resources/js/app.js'])
   @livewireStyles
 </head>
 
-<body class="guest-site w-full h-full font-display text-black bg-light">
+<body class="guest-site w-full h-full bg-light font-display text-black dark:bg-black/95 dark:text-zinc-100">
   <livewire:guest.components.header-nav />
   {{ $slot }}
   <livewire:guest.components.footer />
   @livewireScripts
   @fluxScripts
-  <script>
-   
-  </script>
 </body>
 
 </html>

@@ -1,14 +1,14 @@
 <div>
     <!-- Footer -->
-    <footer id="footer" class="h-[200px] flex flex-col gap-8 px-5 py-10 text-center border-t border-border-light dark:border-zinc-700">
+    <footer id="footer"
+        class="flex flex-col gap-8 p-5 text-center border-t dark:border-zinc-900 text-white bg-black dark:bg-black border-zinc-300">
 
         @if(request()->is('drawings'))
-        <div 
-            class="mt-8 flex flex-col items-center justify-center gap-4 rounded-2xl border border-zinc-300 bg-black p-8 text-center transition hover:shadow-lg">
-            <h3 class="text-2xl font-bold text-white">Vuoi realizzare o regalare un ritratto?</h3>
-            <p class="max-w-lg text-gray-200 font-normal leading-normal">Guarda il mio profilo Instagram dedicato.</p>
-
-            <a class="bg-white hover:bg-gray-50 hover:shadow-lg transition flex items-center gap-3 border border-zinc-300 rounded-xl px-4 py-2"
+        <div class="flex flex-col items-center justify-center gap-4 border-b border-zinc-900 py-8 text-center">
+            <h3 class="text-2xl font-bold text-white  dark:text-zinc-100">Vuoi realizzare o regalare un ritratto?</h3>
+            <p class="max-w-lg text-white dark:text-zinc-300 font-normal leading-normal">Guarda il mio profilo Instagram
+                dedicato.</p>
+            <a class="hover:bg-zinc-200 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 font-semibold text-whit transition flex items-center gap-2 rounded-xl px-4 py-2"
                 href="https://www.instagram.com/creative_store.pitanza/" target="_blank">
                 <svg viewBox="0 0 24 24" fill="none" class="size-6" xmlns="http://www.w3.org/2000/svg">
                     <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
@@ -16,39 +16,35 @@
                     <g id="SVGRepo_iconCarrier">
                         <path
                             d="M16.65 7.2H16.66M8 20H16C18.2091 20 20 18.2091 20 16V8C20 5.79086 18.2091 4 16 4H8C5.79086 4 4 5.79086 4 8V16C4 18.2091 5.79086 20 8 20ZM15.75 12C15.75 14.0711 14.0711 15.75 12 15.75C9.92893 15.75 8.25 14.0711 8.25 12C8.25 9.92893 9.92893 8.25 12 8.25C14.0711 8.25 15.75 9.92893 15.75 12Z"
-                            stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        </path>
                     </g>
                 </svg>
                 Contattami
             </a>
         </div>
         @else
-        <div
-            class="mt-8 flex flex-col items-center justify-center gap-4 rounded-2xl border border-zinc-300 bg-black p-8 text-center transition hover:shadow-lg">
-            <h3 class="text-3xl font-bold text-white">Hai un progetto o una posizione aperta?</h3>
+        <div class="flex flex-col items-center justify-center gap-2 border-b border-zinc-900 py-8 text-center">
+            <h3 class="text-3xl font-bold text-white dark:text-zinc-100">Hai un progetto o una posizione aperta?</h3>
 
-            <div x-data="{ copied: false }" class="mt-1 flex items-start text-gray-300 space-x-2">
-                <div>
-                    <p>
-                        Scrivimi a <span class="font-medium text-white text-lg">pitanza.salvatore.86@gmail.com</span>
-                        <button type="button" class="cursor-pointer"
-                            x-on:click="navigator.clipboard.writeText('pitanza.salvatore.86@gmail.com'); copied = true; setTimeout(() => copied = false, 5000)">
-                            <span x-show="!copied" title="Copia indirizzo email">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                    stroke-width="1.5" stroke="currentColor" class="size-4">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75" />
-                                </svg>
-                            </span>
-                            <span x-show="copied" title="Copiato" x-cloak>✓</span>
-                        </button>
-                    </p>
+            <div x-data="{ copied: false }" class="mt-1 flex items-start text-white dark:text-zinc-300 space-x-2">
+
+                <div class="font-medium text-white text-lg sm:text-2xl flex flex-col sm:flex-row items-center gap-2">
+                    Scrivimi a: pitanza.salvatore.86@gmail.com
+                    <button type="button"
+                        class="cursor-pointer bg-zinc-900 hover:bg-zinc-800 transition border border-zinc-800 rounded-full text-white text-sm px-3 py-1"
+                        x-on:click="navigator.clipboard.writeText('pitanza.salvatore.86@gmail.com'); copied = true; setTimeout(() => copied = false, 5000)">
+                        <span x-show="!copied" title="Copia indirizzo email">
+                            Copia
+                        </span>
+                        <span x-show="copied" title="Copiato" x-cloak>Copiato</span>
+                    </button>
                 </div>
 
             </div>
 
-            <div class="flex gap-2">
-                <a class="bg-white hover:bg-gray-50 hover:shadow-lg transition flex items-center gap-3 border border-zinc-300 rounded-xl px-4 py-2"
+            <div class="flex gap-2 mt-5">
+                <a class="hover:bg-zinc-200 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 font-semibold text-whit transition flex items-center gap-2 rounded-xl px-4 py-2"
                     href="https://www.linkedin.com/in/salvatore-pitanza-dev/" target="_blank" rel="noopener noreferrer">
                     <svg aria-hidden="true" class="size-6" fill="currentColor" viewbox="0 0 24 24">
                         <path
@@ -57,32 +53,18 @@
                     </svg>
                     LinkedIn
                 </a>
-                <a class="bg-white hover:bg-gray-50 hover:shadow-lg transition flex items-center gap-3 border border-zinc-300 rounded-xl px-4 py-2"
+                <a class="hover:bg-zinc-200 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 font-semibold text-whit transition flex items-center gap-2 rounded-xl px-4 py-2"
                     href="https://github.com/Salvo170586SP" target="_blank">
-                    <img src="./assets/imgs/github.png" class="w-5 h-5 dark:invert-80" alt="ig">
+                    <svg aria-hidden="true" class="size-6" fill="currentColor" viewbox="0 0 24 24">
+                        <path clip-rule="evenodd"
+                            d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.165 6.837 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.942.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z"
+                            fill-rule="evenodd"></path>
+                    </svg>
                     GitHub
                 </a>
             </div>
         </div>
         @endif
-
-        <div class="flex flex-col sm:flex-row flex-wrap gap-3 justify-center">
-            <button wire:navigate
-                class="text-sm font-medium leading-normal underline underline-offset-4 decoration-transparent hover:decoration-sky-800 hover:text-sky-800 transition-colors duration-300"
-                href="/">Home</button> <span class="hidden sm:block">·</span>
-            <button wire:navigate
-                class="text-sm font-medium leading-normal underline underline-offset-4 decoration-transparent hover:decoration-sky-800 hover:text-sky-800 transition-colors duration-300"
-                href="/about-me">Chi sono</button> <span class="hidden sm:block">·</span>
-            <button wire:navigate
-                class="text-sm font-medium leading-normal underline underline-offset-4 decoration-transparent hover:decoration-sky-800 hover:text-sky-800 transition-colors duration-300"
-                href="/skills">CV</button> <span class="hidden sm:block">·</span>
-            <button wire:navigate
-                class="text-sm font-medium leading-normal underline underline-offset-4 decoration-transparent hover:decoration-sky-800 hover:text-sky-800 transition-colors duration-300"
-                href="/projects">Progetti</button> <span class="hidden sm:block">·</span>
-            <button wire:navigate
-                class="text-sm font-medium leading-normal underline underline-offset-4 decoration-transparent hover:decoration-sky-800 hover:text-sky-800 transition-colors duration-300"
-                href="/drawings">Oltre il codice</button>
-        </div>
 
         <div class="container mx-auto flex justify-between flex-col items-center md:flex-row gap-8">
             <div class="flex flex-col items-center sm:items-start font-medium space-y-2">
@@ -102,13 +84,46 @@
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
                     </svg>
-
                     pitanza.salvatore.86@gmail.com
                 </p>
             </div>
 
-            <div class="flex flex-wrap justify-center items-center gap-6">
-                <a class="text-gray-800 hover:text-primary transition-colors"
+            <div class="flex flex-col sm:flex-row flex-wrap gap-3 justify-center">
+                <button wire:navigate
+                    class="text-sm font-medium leading-normal hover:text-zinc-300 dark:hover:text-yellow-300 transition-colors duration-300 cursor-pointer"
+                    href="/">Home</button> <span class="hidden sm:block">·</span>
+                <button wire:navigate
+                    class="text-sm font-medium leading-normal hover:text-zinc-300 dark:hover:text-yellow-300 transition-colors duration-300 cursor-pointer"
+                    href="/about-me">Chi sono</button> <span class="hidden sm:block">·</span>
+                <button wire:navigate
+                    class="text-sm font-medium leading-normal hover:text-zinc-300 dark:hover:text-yellow-300 transition-colors duration-300 cursor-pointer"
+                    href="/skills">CV</button> <span class="hidden sm:block">·</span>
+                <button wire:navigate
+                    class="text-sm font-medium leading-normal hover:text-zinc-300 dark:hover:text-yellow-300 transition-colors duration-300 cursor-pointer"
+                    href="/projects">Progetti</button> <span class="hidden sm:block">·</span>
+                <button wire:navigate
+                    class="text-sm font-medium leading-normal hover:text-zinc-300 dark:hover:text-yellow-300 transition-colors duration-300 cursor-pointer"
+                    href="/drawings">Oltre il codice</button>
+            </div>
+
+            <div class="flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"
+                    class="size-15 fill-none stroke-black stroke-white dark:stroke-yellow-300!" stroke-width="58"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M353 369 L213 514 L353 659" />
+                    <path d="M568 305 L433 722" />
+                    <path d="M671 369 L811 514 L671 659" />
+                </svg>
+                <div class="-space-y-2 sm:-space-y-1">
+                    <p class="font-medium text-sm sm:text-base">Salvatore Pitanza</p>
+                    <span class="font-light text-xs">Full-Stack Web Developer</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mx-auto flex flex-col sm:flex-row justify-between">
+            <div class="flex justify-center items-center gap-6">
+                <a class="hover:text-gray-300 transition-colors dark:text-zinc-100 dark:hover:text-yellow-300"
                     href="https://www.linkedin.com/in/salvatore-pitanza-dev/" target="_blank">
                     <svg aria-hidden="true" class="size-6" fill="currentColor" viewbox="0 0 24 24">
                         <path
@@ -116,15 +131,15 @@
                         </path>
                     </svg>
                 </a>
-                <a class="text-gray-800 hover:text-primary transition-colors" href="https://github.com/Salvo170586SP"
-                    target="_blank">
+                <a class="hover:text-gray-300 transition-colors dark:text-zinc-100 dark:hover:text-yellow-300"
+                    href="https://github.com/Salvo170586SP" target="_blank">
                     <svg aria-hidden="true" class="size-6" fill="currentColor" viewbox="0 0 24 24">
                         <path clip-rule="evenodd"
                             d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.165 6.837 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.942.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z"
                             fill-rule="evenodd"></path>
                     </svg>
                 </a>
-                <a class="text-gray-800 -sm-3 hover:text-primary transition-colors"
+                <a class="hover:text-gray-300 transition-colors dark:text-zinc-100 dark:hover:text-yellow-300"
                     href="https://www.instagram.com/creative_store.pitanza/" target="_blank">
                     <svg viewBox="0 -0.5 25 25" fill="none" class="size-8" xmlns="http://www.w3.org/2000/svg">
                         <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
@@ -147,8 +162,9 @@
                     </svg>
                 </a>
             </div>
+
+            <p class="text-xs sm:text-sm font-normal leading-normal py-5 text-center">&copy; {{ date('Y') }} Salvatore Pitanza · Realizzato con Laravel e Livewire · UX progettata con il supporto di Claude</p>
         </div>
-        <p class="text-subtle-light text-sm font-normal leading-normal py-5">© 2026 - Salvatore
-            Pitanza · Realizzato con Laravel e Livewire</p>
+
     </footer>
 </div>

@@ -3,7 +3,7 @@
         <div class="flex flex-wrap justify-between mb-6">
             <div class="flex flex-col gap-1">
                 <h1
-                    class="font-serif-display text-3xl sm:text-4xl font-bold leading-tight tracking-tight text-[#212121]">
+                    class="font-serif-display text-3xl sm:text-4xl font-bold leading-tight tracking-tight text-[#212121] dark:text-zinc-100">
                     I miei
                     disegni</h1>
                 <p class="font-normal leading-normal">Per lavori su richiesta
@@ -22,7 +22,7 @@
             <p class="w-full mt-10 text-center">
                 Altri lavori e sperimentazioni sono sul mio profilo GitHub.
                 <a href="https://www.instagram.com/creative_store.pitanza/" target="_blank"
-                    class="text-blue-800 hover:text-blue-900 font-semibold">
+                    class="text-blue-800 hover:text-blue-900 font-semibold dark:text-yellow-300 dark:hover:text-yellow-400">
                     Vai nella pagina Instagram →
                 </a>
             </p>
