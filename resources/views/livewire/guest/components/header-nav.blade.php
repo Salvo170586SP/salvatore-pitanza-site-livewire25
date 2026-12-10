@@ -29,28 +29,28 @@
                 <div class="w-full flex justify-center">
                     <nav class="hidden lg:flex items-center justify-end gap-3">
                         <button wire:navigate href="/"
-                            class="text-sm font-medium leading-normal cursor-pointer px-3 py-1 rounded-xl @if(request()->is('/')) text-white dark:text-yellow-200 bg-black dark:bg-yellow-900/50 @else dark:text-yellow-300 @endif">
+                            class="text-sm font-medium leading-normal cursor-pointer px-3 py-1 rounded-xl @if(request()->is('/')) text-white {{-- dark:text-yellow-200 --}} dark:text-black dark:bg-white bg-black {{-- dark:bg-yellow-900/50 --}} @else {{-- dark:text-yellow-300 --}} dark:hover:bg-zinc-800 hover:bg-zinc-100 @endif">
                             Home
                         </button>
                         <button wire:navigate href="/about-me"
-                            class="text-sm font-medium leading-normal cursor-pointer px-3 py-1 rounded-xl  @if(request()->is('about-me')) text-white dark:text-yellow-200 bg-black dark:bg-yellow-900/50 @else dark:text-yellow-300 @endif">
+                            class="text-sm font-medium leading-normal cursor-pointer px-3 py-1 rounded-xl  @if(request()->is('about-me')) text-white {{-- dark:text-yellow-200 --}} dark:text-black dark:bg-white bg-black {{-- dark:bg-yellow-900/50 --}} @else {{-- dark:text-yellow-300 --}} dark:hover:bg-zinc-800 hover:bg-zinc-100 @endif">
                             Chi sono
                         </button>
                         <button wire:navigate href="/skills"
-                            class="text-sm font-medium leading-normal cursor-pointer px-3 py-1 rounded-xl  @if(request()->is('skills')) text-white dark:text-yellow-200 bg-black dark:bg-yellow-900/50 @else dark:text-yellow-300 @endif">
+                            class="text-sm font-medium leading-normal cursor-pointer px-3 py-1 rounded-xl  @if(request()->is('skills')) text-white {{-- dark:text-yellow-200 --}} dark:text-black dark:bg-white bg-black {{-- dark:bg-yellow-900/50 --}} @else {{-- dark:text-yellow-300 --}} dark:hover:bg-zinc-800 hover:bg-zinc-100 @endif">
                             CV
                         </button>
                         <button wire:navigate href="/projects"
-                            class="text-sm font-medium leading-normal cursor-pointer px-3 py-1 rounded-xl  @if(request()->is('projects')) text-white dark:text-yellow-200 bg-black dark:bg-yellow-900/50 @else dark:text-yellow-300 @endif">
+                            class="text-sm font-medium leading-normal cursor-pointer px-3 py-1 rounded-xl  @if(request()->is('projects')) text-white {{-- dark:text-yellow-200 --}} dark:text-black dark:bg-white bg-black {{-- dark:bg-yellow-900/50 --}} @else {{-- dark:text-yellow-300 --}} dark:hover:bg-zinc-800 hover:bg-zinc-100 @endif">
                             Progetti
                         </button>
                         <button wire:navigate href="/drawings"
-                            class="text-sm font-medium leading-normal cursor-pointer px-3 py-1 rounded-xl  @if(request()->is('drawings')) text-white dark:text-yellow-200 bg-black dark:bg-yellow-900/50 @else dark:text-yellow-300 @endif">
+                            class="text-sm font-medium leading-normal cursor-pointer px-3 py-1 rounded-xl  @if(request()->is('drawings')) text-white {{-- dark:text-yellow-200 --}} dark:text-black dark:bg-white bg-black {{-- dark:bg-yellow-900/50 --}} @else {{-- dark:text-yellow-300 --}} dark:hover:bg-zinc-800 hover:bg-zinc-100 @endif">
                             Oltre il codice
                         </button>
                         <button type="button" @click="toggleTheme()" :aria-pressed="isDark"
                             :aria-label="isDark ? 'Attiva modalità chiara' : 'Attiva modalità scura'"
-                            class="text-sm font-medium leading-normal cursor-pointer dark:text-yellow-300"
+                            class="text-sm font-medium leading-normal cursor-pointer {{-- dark:text-yellow-300 --}}"
                             title="Cambia tema">
                             <svg x-show="!isDark" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                 stroke-width="2.5" stroke="currentColor" class="size-5" aria-hidden="true">
@@ -67,7 +67,7 @@
                 </div>
 
                 <a href="#footer"
-                    class="hidden lg:flex items-center justify-center text-white border border-zinc-500 bg-black hover:text-zinc-100 dark:text-black dark:border-zinc-700 dark:bg-yellow-300 dark:hover:bg-yellow-400 dark:hover:text-black cursor-pointer transition rounded-xl px-5 py-2 font-bold leading-normal tracking-[0.015em]">
+                    class="hidden uppercase text-sm lg:flex items-center justify-center border border-zinc-400 text-black hover:bg-black hover:text-white dark:text-white dark:border-zinc-700 dark:hover:bg-yellow-300 dark:hover:text-black cursor-pointer transition rounded-xl px-6 py-2 font-bold leading-normal tracking-[0.015em]">
                     Contattami
                 </a>
 

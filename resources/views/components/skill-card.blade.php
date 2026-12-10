@@ -23,7 +23,7 @@ $levelRank = $level instanceof \App\Enums\SkillLevels
 
     <div class="flex items-center gap-3">
         @if($url)
-        <figure class="flex h-11 w-11 items-center justify-center rounded-[10px] bg-slate-100 dark:bg-zinc-700">
+        <figure class="flex h-11 w-11 items-center justify-center rounded-[10px] bg-slate-100 dark:bg-zinc-800">
             <img src="{{asset('storage/'. $url)}}" alt="{{$name}}" class="w-6 h-6" />
         </figure>
         @else

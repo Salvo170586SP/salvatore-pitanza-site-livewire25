@@ -21,12 +21,14 @@ class EditProjects extends Component
     public string $url_web;
     public bool $is_available;
     public array $selectedSkills = [];
-
+    public bool $is_featured = false;
 
     protected $rules = [
         'title' => 'required|max:64',
         'description' => 'max:255',
-        'img_url' => 'nullable',
+        'img_url' => 'nullable|max:2048',
+        'url_git' => 'nullable|url|max:255',
+        'url_web' => 'nullable|url|max:255',
         'selectedSkills' => 'array',
         'selectedSkills.*' => 'exists:skills,id',
     ];
@@ -35,29 +37,40 @@ class EditProjects extends Component
         'title.required' => 'Campo obbligatorio',
         'title.max' => 'Massimo 64 cartteri',
         'description.max' => 'Massimo 255 cartteri',
+        'img_url.max' => 'Il file deve essere grande max 2Mb',
+        'url_git.url' => 'Il campo deve essere un url',
+        'url_web.url' => 'Il campo deve essere un url',
+        'url_git.max' => 'Massimo 255 cartteri',
+        'url_web.max' => 'Massimo 255 cartteri',
     ];
 
     public function mount(Project $project)
     {
+        abort_unless(Auth::id() === $project->user_id, 403);
+
         $this->project = $project;
         $this->title = $project->title;
-        $this->url_git = $project->url_git;
-        $this->url_web = $project->url_web;
+        $this->url_git = $project->url_git ?? '';
+        $this->url_web = $project->url_web ?? '';
         $this->description = $project->description;
         $this->is_available  = (bool) $project->is_available;
-        $this->selectedSkills = $project->skills->pluck('id')->map(fn ($id) => (string) $id)->toArray();
+        $this->selectedSkills = $project->skills->pluck('id')->map(fn($id) => (string) $id)->toArray();
 
         if ($project->img_url) {
             $this->img_url = asset('/storage/' . $project->img_url);
         }
 
-        if (!Auth::user() || $project->user_id !== Auth::user()->id) {
+        $this->is_featured = (bool) $project->is_featured;
+
+        /*  if (!Auth::user() || $project->user_id !== Auth::user()->id) {
             return $this->redirect('/');
-        }
+        } */
     }
 
     public function submit()
     {
+        abort_unless(Auth::id() === $this->project->user_id, 403);
+
         $this->validate();
 
         $url = $this->project->img_url;
@@ -79,6 +92,11 @@ class EditProjects extends Component
 
         $this->project->skills()->sync($this->selectedSkills);
 
+        if ($this->is_featured && ! $this->project->is_featured) {
+            $this->project->markAsFeatured();
+        } elseif (! $this->is_featured && $this->project->is_featured) {
+            $this->project->update(['is_featured' => false]);
+        }
 
         session()->flash('message', 'Progetto modificato con successo!');
 
@@ -88,6 +106,7 @@ class EditProjects extends Component
     public function render()
     {
         $skills = Skill::all();
-        return view('livewire.admin.projects.edit-projects', compact('skills'));
+        $currentFeatured = Project::featured()->first();
+        return view('livewire.admin.projects.edit-projects', compact('skills', 'currentFeatured'));
     }
 }

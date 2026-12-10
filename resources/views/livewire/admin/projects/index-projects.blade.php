@@ -59,7 +59,7 @@
                 </thead>
                 <tbody class="divide-y dark:divide-zinc-600/60 text-sm">
                     @foreach($projects as $project)
-                    <tr wire:key="project-{{$project->id}}">
+                    <tr wire:key="project-{{$project->id}}" class="{{$project->is_featured ? 'bg-zinc-300' : ''}}">
                         <td class="px-6 py-4 font-bold whitespace-nowrap">
                             @if($project->img_url)
                             <figure class="w-15 h-15 duration-300  overflow-hidden rounded-lg">

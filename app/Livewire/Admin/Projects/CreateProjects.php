@@ -19,11 +19,14 @@ class CreateProjects extends Component
     public ?string $url_web = '';
     public bool $is_available = false;
     public array $selectedSkills = [];
+    public bool $is_featured = false;
 
     protected $rules = [
         'title' => 'required|max:64',
         'description' => 'max:255',
-        'img_url' => 'nullable',
+        'img_url' => 'nullable|max:2048',
+        'url_git' => 'nullable|url|max:255',
+        'url_web' => 'nullable|url|max:255',
         'selectedSkills' => 'array',
         'selectedSkills.*' => 'exists:skills,id',
     ];
@@ -32,6 +35,11 @@ class CreateProjects extends Component
         'title.required' => 'Campo obbligatorio',
         'title.max' => 'Massimo 64 cartteri',
         'description.max' => 'Massimo 255 cartteri',
+        'img_url.max' => 'Il file deve essere grande max 2Mb',
+        'url_git.url' => 'Il campo deve essere un url',
+        'url_web.url' => 'Il campo deve essere un url',
+        'url_git.max' => 'Massimo 255 cartteri',
+        'url_web.max' => 'Massimo 255 cartteri',
     ];
 
     public function submit()
@@ -54,6 +62,10 @@ class CreateProjects extends Component
             'is_available' => $this->is_available,
         ]);
 
+        if ($this->is_featured) {
+            $project->markAsFeatured();
+        }
+
         $project->skills()->attach($this->selectedSkills);
 
         session()->flash('message', 'Projetto creato con successo!');
@@ -64,6 +76,7 @@ class CreateProjects extends Component
     public function render()
     {
         $skills = Skill::all();
-        return view('livewire.admin.projects.create-projects', compact('skills'));
+        $currentFeatured = Project::featured()->first();
+        return view('livewire.admin.projects.create-projects', compact('skills', 'currentFeatured'));
     }
 }

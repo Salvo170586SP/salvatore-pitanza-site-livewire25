@@ -3,8 +3,8 @@
 ])
 
 <div
-    class="w-full h-[30rem] sm:w-full md:w-90 bg-white rounded-2xl border border-zinc-300 group flex flex-col overflow-hidden transition hover:shadow-lg dark:bg-zinc-900 dark:border-zinc-800">
-    
+    class="w-full h-[30rem] sm:w-full md:w-90 bg-white rounded-2xl border border-zinc-300 group flex flex-col overflow-hidden transition hover:shadow-lg dark:bg-zinc-900 dark:border-zinc-800 duration-200 ease-out hover:-translate-y-1">
+
     <div class="h-50 shrink-0 flex flex-col gap-4 overflow-hidden">
         @if($item->img_url)
         <figure
@@ -13,24 +13,28 @@
                 alt="{{$item->img_url}}" />
         </figure>
         @else
-        <div class="w-full aspect-video flex justify-center items-center bg-sky-50 text-sky-400 font-bold text-4xl dark:bg-zinc-700">
+        <div
+            class="w-full h-full flex items-center justify-center bg-zinc-200/70 dark:bg-black/30 text-4xl font-bold dark:text-zinc-500">
             IMG
         </div>
         @endif
     </div>
 
-    <div class="p-3 flex flex-1 min-h-0 flex-col border-t dark:border-zinc-700">
+    <div class="p-5 flex flex-1 min-h-0 flex-col border-t dark:border-zinc-700">
         <div class="flex-1 min-h-0 overflow-hidden">
-            <div class="flex justify-between items-center mt-2 mb-3">
-                <p class="text-[#212529] text-base font-bold leading-normal line-clamp-2 dark:text-zinc-100">{{$item->title}}</p>
+            <div class="flex justify-between items-center mb-3">
+                <p class="text-base font-bold leading-normal line-clamp-2 dark:text-zinc-100 capitalize">
+                    {{$item->title}}
+                </p>
                 {{ $badge ?? '' }}
             </div>
-            <p class="text-gray-600 text-sm leading-normal line-clamp-3 dark:text-zinc-300">
+            <p class="text-gray-600 text-sm leading-normal line-clamp-3 dark:text-zinc-300 border-s-3 border-zinc-800 ps-3">
                 {{ $description ?? $item->description ?? '' }}
             </p>
             <div class="w-full max-h-16 flex flex-wrap gap-2 mt-3 overflow-hidden">
                 @forelse($item->skills as $skill)
-                <span class="px-3 py-1 bg-blue-50 text-xs font-semibold text-blue-800 rounded-full dark:bg-zinc-700 dark:text-sky-300">
+                <span
+                    class="px-3 py-1 bg-zinc-100 text-xs font-semibold text-zinc-900 rounded-lg dark:bg-zinc-800 dark:text-zinc-100">
                     {{$skill->name}}
                 </span>
                 @empty

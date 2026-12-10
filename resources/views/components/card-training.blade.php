@@ -3,7 +3,7 @@
 ])
 
 <div
-    class="w-full md:min-h-40 flex flex-col hover:shadow-lg transition items-center border border-zinc-300 bg-white rounded-2xl p-5 dark:border-zinc-800 dark:bg-zinc-900">
+    class="w-full md:min-h-40 flex flex-col hover:shadow-lg transition items-center border border-zinc-300 bg-white rounded-2xl p-5 dark:border-zinc-800 dark:bg-zinc-900 duration-200 ease-out hover:-translate-y-1">
     <div class="w-full">
         <div
             class="w-10 h-10 flex justify-center items-center text-blue-700 dark:text-yellow-300 bg-blue-50 dark:bg-yellow-900/30 rounded-lg font-bold p-3">

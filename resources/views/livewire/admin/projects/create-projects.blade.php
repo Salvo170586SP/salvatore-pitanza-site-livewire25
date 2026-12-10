@@ -24,29 +24,44 @@
                 <flux:error name="url_git" />
             </flux:field>
         </div>
-         <flux:field class="my-5">
+        <flux:field class="my-5">
             <flux:label>
                 Skills
             </flux:label>
             <div class="flex gap-5">
                 @foreach($skills as $skill)
                 <flux:label class="flex gap-2">
-                    <flux:checkbox wire:model="selectedSkills" wire:key="skill-{{ $skill->id }}"   label="{{ $skill->name }}" value="{{ $skill->id }}" />
-               
+                    <flux:checkbox wire:model="selectedSkills" wire:key="skill-{{ $skill->id }}"
+                        label="{{ $skill->name }}" value="{{ $skill->id }}" />
+
                 </flux:label>
                 @endforeach
             </div>
         </flux:field>
+        
         <flux:field>
             <flux:label>Descrizione</flux:label>
             <flux:textarea wire:model="description" id="description" />
             <flux:error name="description" />
         </flux:field>
 
-        <div class="mt-5">
-            <flux:checkbox  type="checkbox" wire:model="is_available" id="is_available"  label="Completato" />
+        <flux:field class="flex items-start gap-3 my-8">
+            <flux:label class="font-semibold"> 
+                <flux:checkbox wire:model="is_featured" label="Metti in evidenza" />
+            </flux:label>
+            <span>
+                @if ($currentFeatured)
+                <span class="block text-sm text-gray-500">
+                    Sostituirà «{{ $currentFeatured->title }}» come progetto in evidenza.
+                </span>
+                @endif
+            </span>
+        </flux:field>
+
+        <div class="mt-8">
+            <flux:checkbox type="checkbox" wire:model="is_available" id="is_available" label="Completato" />
         </div>
-        <div class="mt-5">
+        <div class="mt-8">
             <flux:input type="file" wire:model="img_url" id="img_url" label="Allega immagine" />
         </div>
 
